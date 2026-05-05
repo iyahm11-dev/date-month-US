@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Date</title>
+    
+    <style>
+        .TimeCard {
+            background: rgba(255, 248, 240, 0.85);   /* Warm cream/beige tone */
+            border-radius: 22px;
+            padding: 22px 24px;
+            max-width: 400px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+            border: 1px solid rgba(180, 160, 140, 0.15);
+            backdrop-filter: blur(12px);
+            font-family: sans-serif;    
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.5;           
+            text-align: center;         
+            color: #4A4036;             
+       }
+    </style>
+    
+</head>
+
+<body>
+    <div id="TimeCard" class="TimeCard"></div>
+
+  <script>
+   function displayTime(){
+      const myDate = new Date();
+      const myDisplay = document.getElementById("TimeCard");
+      
+      // Optionen so geändert, dass nur Monat und Jahr ausgegeben werden
+      const dateOptions = {
+        month: 'long',   // 'long' für den Namen (z.B. "Mai"), '2-digit' für Zahlen
+        year: 'numeric'  // 'numeric' für 2026
+      };
+      
+      // 'de-DE' sorgt für die deutsche Schreibweise (z.B. "Mai 2026")
+      const dateString = myDate.toLocaleDateString('en-US', dateOptions);
+      
+      myDisplay.innerHTML = dateString;
+   }
+   
+   displayTime();
+   // Da sich Monat/Jahr nur selten ändern, reicht ein längeres Intervall (z.B. jede Stunde)
+   setInterval(displayTime, 3600000); 
+  </script>
+</body>
+</html>
+
